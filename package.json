@@ -1,0 +1,1 @@
+{"name":"quota-deck","version":"0.1.0","private":true,"type":"module","scripts":{"test":"node --test test/*.test.mjs","pack":"streamdeck pack com.quotadeck.monitor.sdPlugin"},"engines":{"node":">=24"}}

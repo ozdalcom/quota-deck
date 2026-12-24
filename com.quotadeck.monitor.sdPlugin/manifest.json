@@ -1,0 +1,74 @@
+{
+  "UUID": "com.quotadeck.monitor",
+  "Name": "Quota Deck",
+  "Version": "0.1.0.0",
+  "Author": "Quota Deck contributors",
+  "Actions": [
+    {
+      "Name": "5-hour limit",
+      "UUID": "com.quotadeck.monitor.fivehour",
+      "Icon": "imgs/action",
+      "Tooltip": "Displays reported Codex quota remaining. Press to refresh.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/key",
+          "TitleAlignment": "middle",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Weekly limit",
+      "UUID": "com.quotadeck.monitor.weekly",
+      "Icon": "imgs/action",
+      "Tooltip": "Displays reported Codex quota remaining. Press to refresh.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/key",
+          "TitleAlignment": "middle",
+          "ShowTitle": false
+        }
+      ]
+    },
+    {
+      "Name": "Combined limits",
+      "UUID": "com.quotadeck.monitor.combined",
+      "Icon": "imgs/action",
+      "Tooltip": "Displays reported Codex quota remaining. Press to refresh.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/key",
+          "TitleAlignment": "middle",
+          "ShowTitle": false
+        }
+      ]
+    }
+  ],
+  "Category": "Quota Deck",
+  "CategoryIcon": "imgs/action",
+  "CodePath": "bin/plugin.mjs",
+  "Description": "Monitor reported ChatGPT/Codex usage windows locally.",
+  "Icon": "imgs/plugin",
+  "SDKVersion": 2,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Nodejs": {
+    "Version": "24"
+  }
+}

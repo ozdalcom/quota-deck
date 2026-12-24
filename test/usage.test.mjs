@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {fileURLToPath} from 'node:url';
+import {normalize,readUsage} from '../com.quotadeck.monitor.sdPlugin/bin/usage.mjs';import {render,countdown,color} from '../com.quotadeck.monitor.sdPlugin/bin/render.mjs';
+const weekly={usedPercent:30,windowDurationMins:10080,resetsAt:2000000000};
+test('weekly-only never invents 5h',()=>{const w=normalize({rateLimits:{primary:weekly}});assert.equal(w.length,1);assert.equal(w[0].remaining,70);assert.match(render(w,'5h'),/Not reported/);});
+test('specific codex bucket, not model-specific alternative',()=>{assert.equal(normalize({rateLimitsByLimitId:{codex:{primary:weekly},other:{primary:{...weekly,usedPercent:99}}}})[0].remaining,70);assert.deepEqual(normalize({rateLimits:{limitId:'other',primary:weekly}}),[]);});
+test('null, invalid, and excessive values',()=>{assert.deepEqual(normalize(null),[]);assert.deepEqual(normalize({rateLimits:{primary:{...weekly,usedPercent:'30'}}}),[]);assert.equal(normalize({rateLimits:{primary:{...weekly,usedPercent:110}}})[0].remaining,0);});
+test('reset display and threshold colors',()=>{assert.equal(countdown(null),'Reset unknown');assert.equal(countdown(0,1),'Refreshing');assert.equal(countdown(3600000,0),'1h 0m');assert.equal(color(19),'#ff626f');});
+test('real subprocess JSON-RPC handshake with mock server',async()=>{const data=await readUsage({launcher:{command:process.execPath,prefix:[fileURLToPath(new URL('./mock-server.mjs',import.meta.url))]},timeoutMs:3000});assert.deepEqual(data.map(w=>w.remaining),[82,47]);assert.match(render(data,'both'),/82%/);assert.match(render(data,'both'),/47%/);});
+test('spawn failure rejects',async()=>{await assert.rejects(readUsage({launcher:{command:'nonexistent-quota-deck-test',prefix:[]},timeoutMs:500}),/CLI missing|CLI unavailable/);});
